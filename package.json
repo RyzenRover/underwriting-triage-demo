@@ -1,0 +1,10 @@
+{
+  "name": "harborview-underwriting-intake",
+  "private": true,
+  "description": "Synthetic Artificial Intelligence underwriting intake and exception triage console for Harborview Title & Underwriting Services.",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "test": "node tests/engine.test.mjs",
+    "build": "node -e \"console.log('Static application: no compile step required')\""
+  }
+}
