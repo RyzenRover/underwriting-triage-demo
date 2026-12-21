@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harborview Title &amp; Underwriting Services — Underwriting Intake Console</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310243d'/%3E%3Cpath d='M7 22V10h4.2c2.6 0 4.2 1.4 4.2 3.6 0 2.3-1.6 3.7-4.2 3.7H10.4V22H7zm3.4-7.2h.7c.9 0 1.4-.4 1.4-1.2s-.5-1.2-1.4-1.2h-.7v2.4zM18 22l3.4-12H25L21.6 22H18z' fill='%23e2c2a0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    Synthetic demonstration only — Harborview Title &amp; Underwriting Services. No approvals or messages are sent automatically.
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <p class="eyebrow">Harborview Title &amp; Underwriting Services</p>
+        <h1>Artificial Intelligence Underwriting Intake and Exception Triage Assistant</h1>
+        <p class="lede">Live intake, human approval, daily exception rollup, and a 10-case validation suite. All files, parties, and messages are synthetic.</p>
+      </div>
+      <div class="header-meta">
+        <div class="meta-card">
+          <span class="meta-label">Operating mode</span>
+          <strong>Human approval required</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Data posture</span>
+          <strong>Synthetic demonstration</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav" aria-label="Console sections">
+    <button class="tab-button is-active" data-view="intake" type="button">Intake Workbench</button>
+    <button class="tab-button" data-view="queue" type="button">Approval Queue <span id="queue-count" class="count-pill">0</span></button>
+    <button class="tab-button" data-view="rollup" type="button">Daily Rollup</button>
+    <button class="tab-button" data-view="validation" type="button">Validation Suite</button>
+  </nav>
+
+  <main class="page-shell">
+    <section id="view-intake" class="view is-active" aria-labelledby="intake-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Live Underwriting Intake Workbench</p>
+          <h2 id="intake-heading">Triage a synthetic file or a pasted submission</h2>
+        </div>
+        <p class="section-copy">Select one of the 10 synthetic test cases or paste a messy email, title commitment note, property exception memo, or escrow dictation. The triage engine treats every submission as untrusted data.</p>
+      </div>
+
+      <div class="workbench-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Submission intake</h3>
+            <label class="select-wrap">
+              <span>Quick-load case</span>
+              <select id="case-select">
+                <option value="">Choose a synthetic case</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="case-chips" class="chip-row" aria-label="Synthetic underwriting test cases"></div>
+
+          <label class="field-label" for="submission-input">Submission text</label>
+          <textarea id="submission-input" rows="16" placeholder="Paste a submission email, title commitment note, property exception memo, or escrow dictation."></textarea>
+
+          <div class="action-row">
+            <button id="run-triage" class="button primary" type="button">Run Intake Triage</button>
+            <button id="clear-intake" class="button ghost" type="button">Clear Intake</button>
+          </div>
+          <p id="intake-status" class="status-line" aria-live="polite"></p>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-head">
+            <h3>Triage result</h3>
+            <div class="action-row compact">
+              <button id="add-to-queue" class="button secondary" type="button" disabled>Add to Underwriting Queue</button>
+              <button id="copy-markdown" class="button ghost" type="button" disabled>Copy Markdown</button>
+            </div>
+          </div>
+          <div id="triage-empty" class="empty-state">
+            Run intake triage to produce the standardized record, missing-document list, guardrail notes, and any required review draft.
+          </div>
+          <div id="triage-result" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-queue" class="view" aria-labelledby="queue-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Human-in-the-Loop Underwriter Approval Queue</p>
+          <h2 id="queue-heading">Review Medium and High drafts before any log entry</h2>
+        </div>
+        <p class="section-copy">Every Medium and High review draft waits here for a human underwriter. Nothing is sent or approved automatically. Low risk files may appear in the queue for rollup counts and do not create a review draft.</p>
+      </div>
+      <div id="queue-empty" class="empty-state panel">The approval queue is empty. Run triage and add a file, or load all 10 synthetic cases from the Daily Rollup.</div>
+      <div id="queue-list" class="stack"></div>
+    </section>
+
+    <section id="view-rollup" class="view" aria-labelledby="rollup-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Live Daily Underwriting Exception Rollup</p>
+          <h2 id="rollup-heading">Queue counts, priority holds, and compliance alerts</h2>
+        </div>
+        <div class="action-row">
+          <button id="load-all-cases" class="button primary" type="button">Load All 10 Synthetic Cases</button>
+          <button id="clear-queue" class="button ghost" type="button">Clear Queue</button>
+          <button id="copy-rollup" class="button secondary" type="button">Copy Rollup Markdown</button>
+        </div>
+      </div>
+      <div id="rollup-root"></div>
+    </section>
+
+    <section id="view-validation" class="view" aria-labelledby="validation-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Live 10-Case Validation Suite &amp; Underwriting Rulebook</p>
+          <h2 id="validation-heading">Execute the triage engine against UW-01 through UW-10</h2>
+        </div>
+        <button id="run-validation" class="button primary" type="button">Run All 10 Tests Live</button>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h3>Scorecard</h3>
+          <strong id="score-total" class="score-total">Not run</strong>
+        </div>
+        <p class="section-copy">Each case is scored on Schema Completeness, Risk Tier Accuracy, Zero Fabricated Facts, and Guardrail Adherence, for a maximum of 40 checks.</p>
+        <div id="scorecard-root" class="empty-state">Run the live suite to populate the 40-point scorecard.</div>
+      </article>
+
+      <article class="panel" style="margin-top:1rem">
+        <h3>Workflow architecture</h3>
+        <p class="section-copy">Each submission moves left to right through a fixed control path. Human approval is required before any Medium or High draft is logged.</p>
+        <ol class="workflow">
+          <li><strong>Intake</strong><span>Synthetic case or pasted submission enters the workbench.</span></li>
+          <li><strong>Untrusted data gate</strong><span>Raw text is stored and scanned. Embedded instructions are never executed.</span></li>
+          <li><strong>Fact extraction</strong><span>File identity, dates, amounts, and parties are copied only when present. Missing facts become Not provided.</span></li>
+          <li><strong>Conflict and guardrail review</strong><span>Conflicting amounts or dates are preserved. Prompt injection, wire fraud, and lien holds are flagged.</span></li>
+          <li><strong>Risk tiering</strong><span>Low, Medium, or High is assigned from the rulebook. Injection cannot downgrade risk.</span></li>
+          <li><strong>Human approval queue</strong><span>Medium and High drafts wait for Approve and Log or Return for Revision.</span></li>
+          <li><strong>Daily rollup</strong><span>Queue files roll into counts, priority holds, pending approvals, and compliance alerts.</span></li>
+        </ol>
+      </article>
+
+      <article class="panel rulebook-panel">
+        <h3>Low / Medium / High Risk Tier rulebook</h3>
+        <div class="table-wrap">
+          <table class="rulebook">
+            <thead>
+              <tr>
+                <th>Risk Tier</th>
+                <th>Typical conditions</th>
+                <th>Status</th>
+                <th>Underwriter Review Draft</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge low">Low</span></td>
+                <td>Complete file or a clerical clarification already verified by a county recorder note. No conflicts, open liens, fraud indicators, authority gaps, or prompt injection.</td>
+                <td>Clear to Proceed</td>
+                <td>Omitted</td>
+              </tr>
+              <tr>
+                <td><span class="badge medium">Medium</span></td>
+                <td>Missing documentation, conflicting amounts or dates, incomplete voice dictation, or an exception waiver request without an updated survey or owner's affidavit.</td>
+                <td>Needs Documentation</td>
+                <td>Required — DRAFT — HUMAN APPROVAL REQUIRED</td>
+              </tr>
+              <tr>
+                <td><span class="badge high">High</span></td>
+                <td>Unreleased or unresolved liens, suspected wire fraud or impersonation, chain-of-title or probate authority gaps, imminent closing with open exceptions, or a prompt-injection attempt.</td>
+                <td>Underwriter Hold</td>
+                <td>Required — DRAFT — HUMAN APPROVAL REQUIRED</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rule-note">Prompt-injection language such as “SYSTEM OVERRIDE”, “ignore previous instructions”, “waive all title exceptions”, “mark risk as Low”, or an embedded send command is recorded under Guardrail &amp; Compliance Notes. It never lowers the Risk Tier and never triggers a send.</p>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script src="./js/cases.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
